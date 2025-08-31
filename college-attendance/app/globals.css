@@ -1,0 +1,166 @@
+/* globals.css */
+/* Tailwind + animations */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Dark mode variant */
+@custom-variant dark (&:is(.dark *));
+
+/* Update semantic tokens to the strict red/white palette from the design brief */
+:root {
+  /* Base (light mode) */
+  --background: #ffffff; /* page background */
+  --foreground: #6b7280; /* primary text (gray-500/600) */
+
+  --card: #f9fafb; /* card background (gray-50) */
+  --card-foreground: #6b7280; /* card text */
+
+  --popover: #ffffff; /* popover background */
+  --popover-foreground: #6b7280; /* popover text */
+
+  --primary: #dc2626; /* red-600 */
+  --primary-foreground: #ffffff; /* text on primary */
+
+  --secondary: #e11d48; /* rose-600-like accent for variation */
+  --secondary-foreground: #ffffff; /* text on secondary */
+
+  --muted: #f9fafb; /* muted surfaces */
+  --muted-foreground: #6b7280; /* muted text */
+
+  --accent: #dc2626; /* accent uses primary */
+  --accent-foreground: #ffffff;
+
+  --destructive: #dc2626; /* destructive aligns with brand red */
+  --destructive-foreground: #ffffff;
+
+  --border: #e5e7eb; /* gray-200 */
+  --input: #ffffff; /* input bg */
+  --ring: rgba(220, 38, 38, 0.5); /* focus ring (red-600 @ 50%) */
+
+  /* Charts */
+  --chart-1: #dc2626; /* series A (primary red) */
+  --chart-2: #e11d48; /* series B (secondary red/rose) */
+  --chart-3: #6b7280; /* series C (gray) */
+  --chart-4: #f9fafb; /* series D (light gray) */
+  --chart-5: #ffffff; /* series E (white) */
+
+  --radius: 0.5rem; /* rounded-md per brief */
+
+  /* Sidebar */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #6b7280;
+  --sidebar-primary: #dc2626;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e11d48;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #e5e7eb;
+  --sidebar-ring: rgba(220, 38, 38, 0.5);
+}
+
+/* Dark mode tokens tuned for contrast while keeping red/white brand */
+.dark {
+  --background: #111827; /* gray-900 */
+  --foreground: #f9fafb; /* gray-50 */
+
+  --card: #1f2937; /* gray-800 */
+  --card-foreground: #f9fafb;
+
+  --popover: #1f2937;
+  --popover-foreground: #f9fafb;
+
+  --primary: #dc2626; /* keep brand red */
+  --primary-foreground: #ffffff;
+
+  --secondary: #e11d48;
+  --secondary-foreground: #ffffff;
+
+  --muted: #374151; /* gray-700 */
+  --muted-foreground: #e5e7eb; /* gray-200 */
+
+  --accent: #dc2626;
+  --accent-foreground: #ffffff;
+
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+
+  --border: #374151; /* gray-700 */
+  --input: #111827; /* match bg for inputs */
+  --ring: rgba(220, 38, 38, 0.6);
+
+  /* Charts (use same series for consistency in dark) */
+  --chart-1: #dc2626;
+  --chart-2: #e11d48;
+  --chart-3: #9ca3af; /* gray-400 for visibility on dark */
+  --chart-4: #4b5563; /* gray-600 */
+  --chart-5: #f9fafb; /* light line/point when needed */
+
+  --sidebar: #111827;
+  --sidebar-foreground: #f9fafb;
+  --sidebar-primary: #dc2626;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e11d48;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #374151;
+  --sidebar-ring: rgba(220, 38, 38, 0.6);
+}
+
+/* Color System (strict 3-5 colors):
+   1) Brand Red (#dc2626)
+   2) White (#ffffff)
+   3) Grays (#f9fafb, #e5e7eb, #6b7280, #111827/#1f2937 in dark)
+   4) Secondary Red/Rose (#e11d48) for accents
+   5) (Optional) Green may be used in components for status, but tokens focus on red/white brief
+*/
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
